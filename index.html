@@ -1,14 +1,409 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>파충류 통합관리 - 로그인</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#101a31;
+      --line:#223052;
+      --text:#e8edf7;
+      --muted:#a7b3cc;
+      --primary:#4f8cff;
+      --primary2:#2e6bff;
+      --danger:#ff5c7a;
+      --ok:#35d07f;
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --radius: 18px;
+      --font: ui-sans-serif, system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", Roboto, Helvetica, Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% 10%, rgba(79,140,255,.35), transparent 60%),
+        radial-gradient(900px 500px at 85% 35%, rgba(53,208,127,.22), transparent 55%),
+        radial-gradient(900px 500px at 30% 95%, rgba(255,92,122,.18), transparent 60%),
+        var(--bg);
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      padding:24px;
+    }
+
+    .wrap{
+      width:min(960px, 100%);
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    @media (max-width: 860px){
+      .wrap{grid-template-columns:1fr}
+    }
+
+    .brand{
+      border:1px solid rgba(255,255,255,.08);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .badge{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding:8px 12px;
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:999px;
+      color:var(--muted);
+      background: rgba(16,26,49,.55);
+      font-size:12px;
+      letter-spacing:.2px;
+    }
+    .dot{
+      width:8px;height:8px;border-radius:50%;
+      background: var(--ok);
+      box-shadow:0 0 0 4px rgba(53,208,127,.15);
+    }
+    .brand h1{
+      margin:14px 0 10px;
+      font-size:30px;
+      line-height:1.15;
+    }
+    .brand p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.6;
+      font-size:14px;
+      max-width:46ch;
+    }
+    .features{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    .feat{
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:16px;
+      padding:12px 12px;
+      background: rgba(16,26,49,.35);
+    }
+    .feat b{display:block;font-size:13px;margin-bottom:6px}
+    .feat span{color:var(--muted);font-size:12px;line-height:1.45}
+
+    .card{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(16,26,49,.72);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+    .card h2{
+      margin:0 0 8px;
+      font-size:20px;
+    }
+    .sub{
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.5;
+    }
+    .field{
+      margin:12px 0;
+    }
+    label{
+      display:block;
+      margin:0 0 8px;
+      font-size:12px;
+      color:var(--muted);
+    }
+    .input{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(11,18,32,.55);
+      color:var(--text);
+      outline:none;
+      transition: .15s border, .15s transform;
+    }
+    .input:focus{
+      border-color: rgba(79,140,255,.75);
+      box-shadow: 0 0 0 4px rgba(79,140,255,.14);
+    }
+    .row{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      margin: 10px 0 14px;
+    }
+    .check{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      color:var(--muted);
+      font-size:12px;
+      user-select:none;
+    }
+    .check input{accent-color: var(--primary)}
+    a{
+      color: #bcd1ff;
+      text-decoration:none;
+      font-size:12px;
+    }
+    a:hover{ text-decoration:underline; }
+
+    .btn{
+      width:100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 0;
+      cursor:pointer;
+      background: linear-gradient(180deg, var(--primary), var(--primary2));
+      color:white;
+      font-weight:700;
+      letter-spacing:.2px;
+      transition: transform .08s ease, filter .15s ease;
+    }
+    .btn:active{ transform: translateY(1px); }
+    .btn:disabled{
+      opacity:.55;
+      cursor:not-allowed;
+      filter: grayscale(.2);
+    }
+
+    .msg{
+      margin-top:12px;
+      min-height: 18px;
+      font-size:12px;
+      color: var(--muted);
+    }
+    .msg.err{ color: var(--danger); }
+    .msg.ok{ color: var(--ok); }
+
+    .footer{
+      margin-top:14px;
+      color: rgba(167,179,204,.85);
+      font-size:11px;
+      line-height:1.5;
+    }
+
+    .tiny{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      justify-content:center;
+      margin-top:14px;
+      color: rgba(167,179,204,.85);
+      font-size:11px;
+    }
+    .pill{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:6px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.09);
+      background: rgba(11,18,32,.35);
+    }
+    code{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size:11px;
+      color:#cfe0ff;
+    }
+  </style>
 </head>
+
 <body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
-  <script defer type="text/javascript" src="/main.js"></script>
+  <main class="wrap">
+    <section class="brand">
+      <div class="badge"><span class="dot"></span> Reptile Ops · 통합관리</div>
+      <h1>파충류 통합관리 시스템</h1>
+      <p>
+        고객·개체·물품·수입/지출·통계·일정까지 한 곳에서 관리합니다.<br/>
+        지금은 <b>임시 화면(프론트)</b> 단계이며, 로그인 API는 나중에 연결할 수 있어요.
+      </p>
+
+      <div class="features">
+        <div class="feat">
+          <b>개체관리</b>
+          <span>산란/해칭/메이팅, 체중, 모프사진, 분양/입양 이력</span>
+        </div>
+        <div class="feat">
+          <b>회계/통계</b>
+          <span>수입·지출 전표 + 월별/카테고리별 통계</span>
+        </div>
+        <div class="feat">
+          <b>엑셀 표준</b>
+          <span>모든 페이지 업로드/다운로드 및 검증 리포트</span>
+        </div>
+        <div class="feat">
+          <b>권한관리</b>
+          <span>관리자/직원별 메뉴 접근 및 기능 제한</span>
+        </div>
+      </div>
+
+      <div class="footer">
+        Tip) 서버에 올릴 땐 이 파일을 그대로 배포하고, 로그인 API 생기면
+        아래 <code>API_BASE</code>만 바꾸면 됩니다.
+      </div>
+    </section>
+
+    <section class="card" aria-label="로그인 폼">
+      <h2>로그인</h2>
+      <p class="sub">계정으로 접속하세요. (임시 화면: API 연결 전에는 데모 로그인 가능)</p>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="username">아이디</label>
+          <input class="input" id="username" name="username" autocomplete="username" placeholder="예) admin" />
+        </div>
+
+        <div class="field">
+          <label for="password">비밀번호</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password" placeholder="비밀번호 입력" />
+        </div>
+
+        <div class="row">
+          <label class="check">
+            <input type="checkbox" id="rememberId" />
+            아이디 저장
+          </label>
+          <a href="./forgot.html">비밀번호 찾기</a>
+        </div>
+
+        <button class="btn" id="btnLogin" type="submit">로그인</button>
+        <div id="msg" class="msg"></div>
+
+        <div class="tiny">
+          <span class="pill">API: <code id="apiBaseText"></code></span>
+          <span class="pill">MODE: <code id="modeText"></code></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    /**
+     * ✅ 여기만 바꾸면 서버 연결 가능
+     * - 실제 API 만들면: 예) "https://your-domain.com"
+     * - 같은 도메인/포트면 빈 문자열("") 유지
+     */
+    const API_BASE = ""; // 예: "http://localhost:8080"
+
+    // 임시 데모 모드: API가 없으면 로컬에서 admin/admin 로그인 허용
+    const DEMO_MODE = true;
+
+    const el = (id) => document.getElementById(id);
+    const msg = el("msg");
+    const btnLogin = el("btnLogin");
+    const form = el("loginForm");
+
+    el("apiBaseText").textContent = API_BASE || "(same-origin)";
+    el("modeText").textContent = DEMO_MODE ? "DEMO" : "API";
+
+    // 아이디 저장 로드
+    const savedId = localStorage.getItem("reptileops.savedId");
+    if (savedId) {
+      el("username").value = savedId;
+      el("rememberId").checked = true;
+      el("password").focus();
+    } else {
+      el("username").focus();
+    }
+
+    function setMsg(text, type) {
+      msg.className = "msg" + (type ? " " + type : "");
+      msg.textContent = text || "";
+    }
+
+    function setLoading(loading) {
+      btnLogin.disabled = loading;
+      btnLogin.textContent = loading ? "로그인 중..." : "로그인";
+    }
+
+    async function loginApi(username, password) {
+      // ✅ 실제 백엔드 연결용 예시
+      // POST /api/auth/login { username, password } -> { accessToken }
+      const res = await fetch(API_BASE + "/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password })
+      });
+
+      if (!res.ok) {
+        const t = await res.text().catch(() => "");
+        throw new Error(t || ("로그인 실패 (" + res.status + ")"));
+      }
+      return await res.json(); // { accessToken, ... }
+    }
+
+    function demoLogin(username, password) {
+      // 임시 데모: admin/admin 또는 test/test 허용
+      const ok =
+        (username === "admin" && password === "admin") ||
+        (username === "test" && password === "test");
+
+      if (!ok) throw new Error("데모 계정: admin/admin 또는 test/test 로 로그인해보세요.");
+      return { accessToken: "demo-token-" + Date.now(), user: { username } };
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const username = (el("username").value || "").trim();
+      const password = (el("password").value || "").trim();
+
+      if (!username) return setMsg("아이디를 입력하세요.", "err");
+      if (!password) return setMsg("비밀번호를 입력하세요.", "err");
+
+      // 아이디 저장 처리
+      if (el("rememberId").checked) {
+        localStorage.setItem("reptileops.savedId", username);
+      } else {
+        localStorage.removeItem("reptileops.savedId");
+      }
+
+      setMsg("", "");
+      setLoading(true);
+
+      try {
+        const data = DEMO_MODE
+          ? demoLogin(username, password)
+          : await loginApi(username, password);
+
+        // 토큰 저장 (임시)
+        localStorage.setItem("reptileops.token", data.accessToken);
+
+        setMsg("로그인 성공! (임시) 토큰 저장 완료", "ok");
+
+        // ✅ 다음 화면으로 이동 (대시보드 만들면 바꾸기)
+        setTimeout(() => {
+          // 임시 이동: dashboard.html 없으면 그대로 둬도 됨
+          window.location.href = "./dashboard.html";
+        }, 450);
+
+      } catch (err) {
+        setMsg(err.message || "로그인에 실패했습니다.", "err");
+      } finally {
+        setLoading(false);
+      }
+    });
+
+    // Enter 키 UX: 이미 기본 submit 되지만, 메시지 초기화용
+    ["username", "password"].forEach(id => {
+      el(id).addEventListener("input", () => setMsg("", ""));
+    });
+  </script>
 </body>
 </html>
