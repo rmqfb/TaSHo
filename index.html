@@ -6,17 +6,17 @@
   <title>파충류 통합관리 - 로그인</title>
   <style>
     :root{
-      --bg:#0b1220;
-      --card:#101a31;
-      --line:#223052;
-      --text:#e8edf7;
-      --muted:#a7b3cc;
-      --primary:#4f8cff;
-      --primary2:#2e6bff;
-      --danger:#ff5c7a;
-      --ok:#35d07f;
-      --shadow: 0 18px 60px rgba(0,0,0,.55);
-      --radius: 18px;
+      --bg:#f6f7f9;
+      --card:#ffffff;
+      --line:#e5e7eb;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --primary:#111827;
+      --primary2:#374151;
+      --danger:#dc2626;
+      --ok:#16a34a;
+      --shadow: 0 10px 28px rgba(17,24,39,.08);
+      --radius: 12px;
       --font: ui-sans-serif, system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", Roboto, Helvetica, Arial;
     }
     *{box-sizing:border-box}
@@ -24,11 +24,7 @@
       margin:0;
       font-family:var(--font);
       color:var(--text);
-      background:
-        radial-gradient(1200px 600px at 20% 10%, rgba(79,140,255,.35), transparent 60%),
-        radial-gradient(900px 500px at 85% 35%, rgba(53,208,127,.22), transparent 55%),
-        radial-gradient(900px 500px at 30% 95%, rgba(255,92,122,.18), transparent 60%),
-        var(--bg);
+      background: var(--bg);
       min-height:100vh;
       display:grid;
       place-items:center;
@@ -47,8 +43,8 @@
     }
 
     .brand{
-      border:1px solid rgba(255,255,255,.08);
-      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid var(--line);
+      background: var(--card);
       border-radius: var(--radius);
       padding: 28px;
       box-shadow: var(--shadow);
@@ -60,17 +56,17 @@
       gap:10px;
       align-items:center;
       padding:8px 12px;
-      border:1px solid rgba(255,255,255,.10);
+      border:1px solid var(--line);
       border-radius:999px;
       color:var(--muted);
-      background: rgba(16,26,49,.55);
+      background: #f3f4f6;
       font-size:12px;
       letter-spacing:.2px;
     }
     .dot{
       width:8px;height:8px;border-radius:50%;
-      background: var(--ok);
-      box-shadow:0 0 0 4px rgba(53,208,127,.15);
+      background: var(--primary);
+      box-shadow:0 0 0 4px rgba(17,24,39,.08);
     }
     .brand h1{
       margin:14px 0 10px;
@@ -91,18 +87,17 @@
       gap:12px;
     }
     .feat{
-      border:1px solid rgba(255,255,255,.08);
-      border-radius:16px;
+      border:1px solid var(--line);
+      border-radius:12px;
       padding:12px 12px;
-      background: rgba(16,26,49,.35);
+      background: #fafafa;
     }
     .feat b{display:block;font-size:13px;margin-bottom:6px}
     .feat span{color:var(--muted);font-size:12px;line-height:1.45}
 
     .card{
-      border:1px solid rgba(255,255,255,.10);
-      background: rgba(16,26,49,.72);
-      backdrop-filter: blur(10px);
+      border:1px solid var(--line);
+      background: var(--card);
       border-radius: var(--radius);
       padding: 26px;
       box-shadow: var(--shadow);
@@ -129,16 +124,16 @@
     .input{
       width:100%;
       padding: 12px 12px;
-      border-radius: 14px;
-      border:1px solid rgba(255,255,255,.10);
-      background: rgba(11,18,32,.55);
+      border-radius: 10px;
+      border:1px solid #d1d5db;
+      background: #ffffff;
       color:var(--text);
       outline:none;
       transition: .15s border, .15s transform;
     }
     .input:focus{
-      border-color: rgba(79,140,255,.75);
-      box-shadow: 0 0 0 4px rgba(79,140,255,.14);
+      border-color: #111827;
+      box-shadow: 0 0 0 3px rgba(17,24,39,.08);
     }
     .row{
       display:flex;
@@ -157,7 +152,7 @@
     }
     .check input{accent-color: var(--primary)}
     a{
-      color: #bcd1ff;
+      color: #374151;
       text-decoration:none;
       font-size:12px;
     }
@@ -166,7 +161,7 @@
     .btn{
       width:100%;
       padding: 12px 14px;
-      border-radius: 14px;
+      border-radius: 10px;
       border: 0;
       cursor:pointer;
       background: linear-gradient(180deg, var(--primary), var(--primary2));
@@ -193,7 +188,7 @@
 
     .footer{
       margin-top:14px;
-      color: rgba(167,179,204,.85);
+      color: var(--muted);
       font-size:11px;
       line-height:1.5;
     }
@@ -204,7 +199,7 @@
       align-items:center;
       justify-content:center;
       margin-top:14px;
-      color: rgba(167,179,204,.85);
+      color: var(--muted);
       font-size:11px;
     }
     .pill{
@@ -213,13 +208,13 @@
       align-items:center;
       padding:6px 10px;
       border-radius: 999px;
-      border:1px solid rgba(255,255,255,.09);
-      background: rgba(11,18,32,.35);
+      border:1px solid var(--line);
+      background: #f3f4f6;
     }
     code{
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
       font-size:11px;
-      color:#cfe0ff;
+      color:#111827;
     }
   </style>
 </head>
